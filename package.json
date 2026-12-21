@@ -1,0 +1,57 @@
+{
+  "name": "owl-zod-openapi",
+  "version": "0.1.0",
+  "description": "Zero-boilerplate generator syncing TypeScript and Zod schemas into clean OpenAPI specifications.",
+  "license": "MIT",
+  "author": "Florian Sinama",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fsinama/owl-zod-openapi.git"
+  },
+  "keywords": [
+    "zod",
+    "openapi",
+    "swagger",
+    "json-schema",
+    "codegen",
+    "cli"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "owl-zod-openapi": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "lint": "biome check . && tsc -p tsconfig.json",
+    "format": "biome check --write .",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "peerDependencies": {
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@seriousme/openapi-schema-validator": "^2.12.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}
